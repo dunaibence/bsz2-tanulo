@@ -1,0 +1,115 @@
+/*
+ * Design tokenek — forrás: DESIGN.md (BSZ2 Tanuló — Calm Academic, v2).
+ * Minden komponens ezekre hivatkozik; témamódosítás itt egy helyen.
+ */
+:root {
+  /* ---- Színek (OKLCH) ---- */
+  --c-bg: oklch(0.985 0.004 255);
+  --c-surface: oklch(1 0 0);
+  --c-surface-sunken: oklch(0.965 0.006 255);
+
+  --c-ink: oklch(0.24 0.03 260);
+  --c-ink-muted: oklch(0.46 0.025 260);
+
+  --c-border: oklch(0.9 0.012 260);
+  --c-border-strong: oklch(0.82 0.02 260);
+
+  --c-accent: oklch(0.5 0.17 262);
+  --c-accent-hover: oklch(0.45 0.18 262);
+  --c-accent-soft: oklch(0.95 0.03 262);
+  --c-accent-ink: oklch(0.99 0.01 262);
+
+  /* Gráf-szemantika: indigo = véglegesített, borostyán = épp vizsgált */
+  --c-graph-frontier: oklch(0.66 0.17 55);
+  --c-graph-finalized: oklch(0.5 0.17 262);
+  --c-graph-frontier-ink: oklch(0.2 0.04 60); /* frontier csúcs címkéje */
+
+  /* Gráfszínezés palettája (1..6) — jól elkülönülő, közepes világosságú
+   * színek, hogy a fekete csúcs-címke mindenütt olvasható maradjon. */
+  --c-color-1: oklch(0.72 0.16 25); /* piros */
+  --c-color-2: oklch(0.74 0.15 145); /* zöld */
+  --c-color-3: oklch(0.76 0.14 240); /* kék */
+  --c-color-4: oklch(0.82 0.15 90); /* sárga */
+  --c-color-5: oklch(0.7 0.16 320); /* magenta */
+  --c-color-6: oklch(0.78 0.13 195); /* türkiz */
+  --c-color-ink: oklch(0.2 0.03 260); /* színezett csúcs/sáv címkéje */
+
+  --c-success: oklch(0.52 0.13 155);
+  --c-warning: oklch(0.68 0.15 65);
+  --c-danger: oklch(0.54 0.18 25);
+
+  /* ---- Tartalomtípus-színkód (funkcionális, nem dekoráció) ----
+   * Minden típus: telített címke-szín + nagyon halvány háttér-tint.
+   * Side-stripe TILOS — teljes szegély / háttér-tint hordozza a jelölést.
+   */
+  --c-def: oklch(0.5 0.16 262); /* Definíció — indigo (brand hue) */
+  --c-def-soft: oklch(0.972 0.018 262);
+  --c-def-border: oklch(0.88 0.04 262);
+
+  --c-thm: oklch(0.48 0.18 305); /* Tétel — ibolya */
+  --c-thm-soft: oklch(0.97 0.022 305);
+  --c-thm-border: oklch(0.88 0.05 305);
+
+  --c-proof: oklch(0.47 0.1 195); /* Bizonyítás — teal */
+  --c-proof-soft: oklch(0.968 0.022 195);
+  --c-proof-border: oklch(0.86 0.05 195);
+
+  --c-warning-soft: oklch(0.965 0.03 75); /* Buktató háttér */
+  --c-warning-border: oklch(0.86 0.07 75);
+
+  /* ---- Tipográfia ---- */
+  --font-ui: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-math: KaTeX_Main, "Computer Modern", serif;
+  --font-code: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  --fs-h1: 2rem;
+  --fs-h2: 1.5rem;
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-label: 0.6875rem;
+
+  --lh-tight: 1.15;
+  --lh-body: 1.65;
+
+  --measure: 68ch;
+
+  /* ---- Térköz (8px rács) ---- */
+  --sp-xs: 4px;
+  --sp-sm: 8px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 40px;
+  --sp-xxl: 64px;
+  --sp-section: clamp(48px, 8vw, 96px);
+
+  --content-max: 72rem;
+
+  /* ---- Lekerekítés ---- */
+  --r-xs: 3px; /* apró markerek, pöttyök */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-full: 999px;
+
+  /* ---- Mélység ---- */
+  --shadow-card: 0 1px 2px oklch(0.24 0.03 260 / 0.04),
+    0 8px 24px oklch(0.24 0.03 260 / 0.06);
+  --shadow-popover: 0 4px 12px oklch(0.24 0.03 260 / 0.08),
+    0 16px 40px oklch(0.24 0.03 260 / 0.1);
+  --focus-ring: 0 0 0 3px oklch(0.5 0.17 262 / 0.35);
+
+  /* ---- Z-index skála (szemantikus) ---- */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ---- Mozgás ---- */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

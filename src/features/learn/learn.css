@@ -1,0 +1,549 @@
+/* ---- Tétellista ---- */
+.learn-head {
+  margin-bottom: var(--sp-xl);
+}
+.learn-head__lead {
+  margin-top: var(--sp-md);
+  color: var(--c-ink-muted);
+}
+
+.topic-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+.topic-row__link {
+  display: block;
+  color: inherit;
+}
+.topic-row__link.is-disabled {
+  cursor: not-allowed;
+}
+.topic-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  padding: var(--sp-md) var(--sp-lg);
+  transition:
+    transform var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease);
+}
+.topic-row__link:not(.is-disabled):hover .topic-row {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-popover);
+  border-color: var(--c-border-strong);
+}
+.topic-row--planned {
+  opacity: 0.72;
+}
+.topic-row__num {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-full);
+  background: var(--c-surface-sunken);
+  color: var(--c-ink-muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.topic-row__title {
+  flex: 1;
+  font-weight: 600;
+}
+
+/* ---- Tétel részlet: kétoszlopos dokumentációs elrendezés ---- */
+.topic-layout {
+  max-width: 76rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: var(--sp-xxl);
+  align-items: start;
+}
+.topic {
+  min-width: 0;
+}
+.topic-aside {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+@media (max-width: 900px) {
+  .topic-layout {
+    grid-template-columns: 1fr;
+    gap: var(--sp-lg);
+  }
+  .topic-aside {
+    display: none;
+  }
+}
+
+/* ---- Tartalomjegyzék (scroll-spy) ---- */
+.toc {
+  font-size: var(--fs-sm);
+}
+.toc__title {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-ink-muted);
+  margin-bottom: var(--sp-sm);
+}
+.toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.toc__link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: 0.4em 0;
+  color: var(--c-ink-muted);
+  font-weight: 500;
+  line-height: 1.3;
+  transition: color var(--dur-fast) var(--ease);
+}
+.toc__link:hover {
+  color: var(--c-ink);
+}
+.toc__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-xs);
+  background: var(--c-border-strong);
+  flex-shrink: 0;
+  transition:
+    background var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+.toc__link.is-active {
+  color: var(--c-ink);
+  font-weight: 700;
+}
+.toc__link--def.is-active .toc__dot {
+  background: var(--c-def);
+  transform: scale(1.25);
+}
+.toc__link--thm.is-active .toc__dot {
+  background: var(--c-thm);
+  transform: scale(1.25);
+}
+.toc__link--graph.is-active .toc__dot {
+  background: var(--c-accent);
+  transform: scale(1.25);
+}
+.toc__link--pitfall.is-active .toc__dot {
+  background: var(--c-warning);
+  transform: scale(1.25);
+}
+.toc__link--opening.is-active .toc__dot {
+  background: var(--c-ink-muted);
+  transform: scale(1.25);
+}
+
+/* ---- Tétel-lapozó (prev / next) ---- */
+.topic-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-md);
+  margin-top: var(--sp-section);
+}
+.topic-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-md);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  transition:
+    border-color var(--dur-base) var(--ease),
+    transform var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) var(--ease);
+}
+.topic-pager__link:hover {
+  border-color: var(--c-border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+.topic-pager__link--next {
+  text-align: right;
+}
+.topic-pager__dir {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-accent-hover);
+}
+.topic-pager__name {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+@media (max-width: 560px) {
+  .topic-pager {
+    grid-template-columns: 1fr;
+  }
+  .topic-pager__link--next {
+    text-align: left;
+  }
+}
+
+.topic-back {
+  display: inline-block;
+  margin-bottom: var(--sp-md);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-muted);
+}
+.topic-back:hover {
+  color: var(--c-accent-hover);
+}
+.topic-header {
+  margin-bottom: var(--sp-xl);
+}
+.topic-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-xs);
+}
+.topic-header__full {
+  margin-top: var(--sp-sm);
+  color: var(--c-ink-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ---- Hivatalos / egyszerű szöveg kapcsoló ---- */
+.view-switcher {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding: var(--sp-sm);
+  background: oklch(1 0 0 / 0.92);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-popover);
+  backdrop-filter: blur(10px);
+}
+.view-switcher__hint {
+  padding-left: var(--sp-sm);
+  color: var(--c-ink-muted);
+  font-size: var(--fs-label);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.view-toggle {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--c-surface-sunken);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  box-shadow: inset 0 1px 2px oklch(0.24 0.03 260 / 0.04);
+}
+.view-toggle__btn {
+  border: 0;
+  border-radius: var(--r-full);
+  padding: 0.45rem 0.75rem;
+  background: transparent;
+  color: var(--c-ink-muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+.view-toggle__btn.is-active {
+  background: var(--c-surface);
+  color: var(--c-accent-hover);
+  box-shadow: var(--shadow-card);
+}
+.view-toggle__btn:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .topic-header__bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .view-switcher {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    justify-content: space-between;
+    border-radius: var(--r-lg);
+  }
+  .view-switcher__hint {
+    font-size: 0.68rem;
+  }
+  .view-toggle__btn {
+    padding-inline: 0.65rem;
+  }
+}
+
+/* ---- Szekció (erős réteg-horgony) ---- */
+.topic-section {
+  margin-bottom: var(--sp-section);
+  /* Sticky nav magassága, hogy a hash-navigáció ne takarja el a címet. */
+  scroll-margin-top: 88px;
+}
+.topic-section__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-sm);
+  padding-bottom: var(--sp-sm);
+  margin-bottom: var(--sp-lg);
+  border-bottom: 2px solid var(--c-border);
+}
+.topic-section__marker {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-xs);
+  flex-shrink: 0;
+  background: var(--c-ink-muted);
+}
+.topic-section__label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  margin: 0;
+  line-height: 1;
+}
+.topic-section__count {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: 0.4em;
+  border-radius: var(--r-full);
+  background: var(--c-surface-sunken);
+  color: var(--c-ink-muted);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.topic-section__title {
+  margin-bottom: var(--sp-md);
+  font-weight: 650;
+  color: var(--c-ink);
+}
+
+/* Szekció-marker színe tartalomtípus szerint */
+.topic-section--def .topic-section__marker {
+  background: var(--c-def);
+}
+.topic-section--def .topic-section__head {
+  border-bottom-color: var(--c-def-border);
+}
+.topic-section--thm .topic-section__marker {
+  background: var(--c-thm);
+}
+.topic-section--thm .topic-section__head {
+  border-bottom-color: var(--c-thm-border);
+}
+.topic-section--graph .topic-section__marker {
+  background: var(--c-accent);
+}
+.topic-section--pitfall .topic-section__marker {
+  background: var(--c-warning);
+}
+.topic-section--pitfall .topic-section__head {
+  border-bottom-color: var(--c-warning-border);
+}
+.topic-section--opening .topic-section__marker {
+  background: var(--c-ink-muted);
+}
+
+/* ---- Szóbeli nyitás (callout — más tartalomtípus, más kezelés) ---- */
+.oral-opening {
+  max-width: var(--measure);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--c-ink);
+  padding: var(--sp-md) var(--sp-lg);
+  background: var(--c-accent-soft);
+  border: 1px solid var(--c-def-border);
+  border-radius: var(--r-md);
+}
+.oral-opening__p {
+  margin: 0;
+}
+.oral-opening__p + .oral-opening__p {
+  margin-top: var(--sp-md);
+}
+
+/* ---- Definíciók (színkódolt blokkok, szkennelhető fogalom-horgony) ---- */
+.def-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  margin: 0;
+}
+.def {
+  display: grid;
+  grid-template-columns: minmax(8rem, 13rem) 1fr;
+  gap: var(--sp-md);
+  padding: var(--sp-md);
+  background: var(--c-def-soft);
+  border: 1px solid var(--c-def-border);
+  border-radius: var(--r-md);
+}
+.def__term {
+  font-weight: 700;
+  color: var(--c-def);
+  margin: 0;
+  line-height: 1.4;
+}
+.def__body {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--c-ink);
+}
+@media (max-width: 600px) {
+  .def {
+    grid-template-columns: 1fr;
+    gap: var(--sp-xs);
+  }
+}
+
+/* ---- Tételek (ibolya színkód) ---- */
+.thm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+.thm {
+  padding: var(--sp-lg);
+  background: var(--c-thm-soft);
+  border: 1px solid var(--c-thm-border);
+  border-radius: var(--r-md);
+}
+.thm__name {
+  margin-bottom: var(--sp-sm);
+  color: var(--c-thm);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.thm__name::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-xs);
+  background: var(--c-thm);
+  flex-shrink: 0;
+}
+.thm__statement {
+  max-width: var(--measure);
+}
+.thm__intuition {
+  margin-top: var(--sp-md);
+  max-width: var(--measure);
+  color: var(--c-ink);
+}
+.thm__tag {
+  display: inline-block;
+  margin-right: 0.5em;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-thm);
+}
+/* Bizonyítás (teal színkód — más funkció, más szín) */
+.thm__proof {
+  margin-top: var(--sp-md);
+  background: var(--c-proof-soft);
+  border: 1px solid var(--c-proof-border);
+  border-radius: var(--r-sm);
+  padding: var(--sp-sm) var(--sp-md);
+}
+.thm__proof summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--c-proof);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.thm__proof summary::before {
+  content: "▸";
+  transition: transform var(--dur-fast) var(--ease);
+}
+.thm__proof[open] summary::before {
+  transform: rotate(90deg);
+}
+.thm__proof summary::-webkit-details-marker {
+  display: none;
+}
+.thm__proof-steps {
+  margin-top: var(--sp-md);
+  padding-left: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  max-width: var(--measure);
+}
+.thm__proof-steps li::marker {
+  color: var(--c-proof);
+  font-weight: 700;
+}
+
+/* Buktatók */
+.pitfall-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+  max-width: var(--measure);
+}
+.pitfall {
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--c-warning-soft);
+  border: 1px solid var(--c-warning-border);
+  border-radius: var(--r-sm);
+}
+.pitfall::before {
+  content: "⚠";
+  margin-right: 0.5em;
+  color: var(--c-warning);
+}
+
+/* Placeholder + CTA */
+.topic-placeholder {
+  margin-top: var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-md);
+  max-width: var(--measure);
+}
+.topic-cta {
+  margin-top: var(--sp-xl);
+  padding-top: var(--sp-lg);
+  border-top: 1px solid var(--c-border);
+}

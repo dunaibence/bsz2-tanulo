@@ -1,0 +1,197 @@
+.graph {
+  margin: 0;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-md);
+}
+.graph__title {
+  font-weight: 650;
+  font-size: var(--fs-sm);
+  margin-bottom: var(--sp-sm);
+}
+.graph__svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+}
+.graph__caption {
+  margin-top: var(--sp-sm);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+/* ---- Élek (kiemelés színnel ÉS vastagsággal — színvakság-barát) ---- */
+.graph__edge line {
+  stroke: var(--c-border-strong);
+  stroke-width: 0.6;
+  transition:
+    stroke var(--dur-base) var(--ease),
+    stroke-width var(--dur-base) var(--ease);
+}
+.graph__edge--finalized line {
+  stroke: var(--c-graph-finalized);
+  stroke-width: 1.4;
+}
+.graph__edge--frontier line {
+  stroke: var(--c-graph-frontier);
+  stroke-width: 1.4;
+  stroke-dasharray: 2 1.5;
+}
+.graph__arrowhead {
+  fill: var(--c-border-strong);
+}
+.graph__weight {
+  fill: var(--c-ink-muted);
+  font-size: 3.4px;
+  font-weight: 600;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--c-surface);
+  stroke-width: 0.9;
+}
+/* Folyam/kapacitás címke (pl. "2/3") — erősebb kontraszt, mert állapotot közöl. */
+.graph__weight--flow {
+  fill: var(--c-ink);
+  font-weight: 700;
+  stroke: var(--c-bg);
+  stroke-width: 1.1;
+}
+
+/* ---- Csúcsok ---- */
+.graph__node circle {
+  fill: var(--c-surface);
+  stroke: var(--c-border-strong);
+  stroke-width: 0.7;
+  transition:
+    fill var(--dur-base) var(--ease),
+    stroke var(--dur-base) var(--ease);
+}
+.graph__node-label {
+  fill: var(--c-ink);
+  font-size: 3.6px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.graph__node-value {
+  fill: var(--c-accent-hover);
+  font-size: 3.4px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  paint-order: stroke;
+  stroke: var(--c-bg);
+  stroke-width: 1;
+}
+.graph__node--finalized circle {
+  fill: var(--c-graph-finalized);
+  stroke: var(--c-graph-finalized);
+}
+.graph__node--finalized .graph__node-label {
+  fill: var(--c-accent-ink);
+}
+.graph__node--frontier circle {
+  fill: var(--c-graph-frontier);
+  stroke: var(--c-graph-frontier);
+}
+.graph__node--frontier .graph__node-label {
+  fill: var(--c-graph-frontier-ink);
+}
+
+/* A frontier csúcs lüktet — állapotjelző (DESIGN.md: Lumina-örökség). */
+.graph__node--frontier circle {
+  animation: graphPulse 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes graphPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .graph__node--frontier circle {
+    animation: none;
+  }
+}
+
+/* ---- Gráfszínezés: ténylegesen színezett csúcs ---- */
+.graph__node--colored circle {
+  /* a fill/stroke inline style-ból jön (paletta-változó) */
+  stroke-width: 0.9;
+}
+.graph__node--colored .graph__node-label {
+  fill: var(--c-color-ink);
+}
+
+/* ---- Intervallum-sáv (intervallumgráfokhoz) ---- */
+.interval-strip {
+  margin-top: var(--sp-md);
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--c-surface-sunken);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+.interval-strip__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.interval-strip__row {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  align-items: center;
+  gap: var(--sp-sm);
+}
+.interval-strip__name {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-ink);
+  text-align: right;
+}
+.interval-strip__track {
+  position: relative;
+  height: 16px;
+  background: var(--c-surface);
+  border-radius: var(--r-xs);
+  border: 1px solid var(--c-border);
+}
+.interval-strip__bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  background: var(--c-border-strong);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-xs);
+  transition:
+    background var(--dur-base) var(--ease),
+    border-color var(--dur-base) var(--ease);
+  min-width: 4px;
+}
+.interval-strip__bar.is-colored {
+  /* background/border inline a paletta-változóból */
+}
+.interval-strip__axis {
+  position: relative;
+  height: 1.1rem;
+  margin-top: 4px;
+  margin-left: calc(1.6rem + var(--sp-sm));
+  border-top: 1px solid var(--c-border);
+}
+.interval-strip__tick {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}

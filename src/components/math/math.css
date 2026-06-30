@@ -1,0 +1,22 @@
+.math-inline {
+  white-space: nowrap;
+}
+
+.math-block {
+  margin-block: var(--sp-md);
+  padding: var(--sp-md) var(--sp-lg);
+  background: var(--c-surface-sunken);
+  border-radius: var(--r-md);
+  overflow-x: auto;
+}
+
+/* A KaTeX alap betűmérete kicsit nagyobb az olvashatóságért. */
+.katex {
+  font-size: 1.05em;
+}
+
+/* Kulcsszó-kiemelés a szövegben (`**...**`). Finom, de szkennelhető. */
+.rt-key {
+  font-weight: 650;
+  color: var(--c-accent-hover);
+}

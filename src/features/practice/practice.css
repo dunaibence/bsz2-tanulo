@@ -1,0 +1,244 @@
+/* Középre zárt, fókuszált gyakorló-élmény (Anki/Quizlet minta). */
+.practice-narrow {
+  max-width: 44rem;
+}
+
+.practice-head {
+  margin-bottom: var(--sp-xl);
+  text-align: center;
+}
+.practice-head__lead {
+  margin-top: var(--sp-md);
+  margin-inline: auto;
+  color: var(--c-ink-muted);
+}
+
+/* ---- Setup ---- */
+.practice-setup {
+  padding: var(--sp-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-lg);
+}
+.practice-setup__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-sm);
+}
+.practice-setup__label {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--c-ink);
+}
+.practice-setup__select {
+  font-family: inherit;
+  font-size: var(--fs-body);
+  padding: 0.65em 0.8em;
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  width: 100%;
+}
+.practice-setup__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+  padding-top: var(--sp-md);
+  border-top: 1px solid var(--c-border);
+}
+.practice-setup__count {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+.practice-setup__count strong {
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+.practice-hint {
+  margin-top: var(--sp-lg);
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}
+
+/* ---- Billentyű-jel (kbd) ---- */
+kbd {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  margin-inline-start: 0.15em;
+  border: 1px solid var(--c-border-strong);
+  border-bottom-width: 2px;
+  border-radius: var(--r-xs);
+  background: var(--c-surface);
+  color: var(--c-ink-muted);
+  font-family: var(--font-code);
+  font-size: 0.72em;
+  line-height: 1.4;
+}
+.btn kbd {
+  background: oklch(1 0 0 / 0.18);
+  border-color: oklch(1 0 0 / 0.35);
+  color: inherit;
+}
+.btn--secondary kbd {
+  background: var(--c-surface);
+  border-color: var(--c-border-strong);
+  color: var(--c-ink-muted);
+}
+
+/* ---- Futási sáv (kártya nézet) ---- */
+.practice-runbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-sm);
+}
+.practice-runbar__exit {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-muted);
+  padding: 0.2em 0;
+}
+.practice-runbar__exit:hover {
+  color: var(--c-danger);
+}
+.practice-runbar__topic {
+  flex: 1;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-accent-hover);
+}
+.practice-runbar__count {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Folyamat-sáv ---- */
+.practice-progress__bar {
+  height: 4px;
+  background: var(--c-surface-sunken);
+  border-radius: var(--r-full);
+  margin-bottom: var(--sp-lg);
+  overflow: hidden;
+}
+.practice-progress__fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  background: var(--c-accent);
+  border-radius: var(--r-full);
+  transition: transform var(--dur-base) var(--ease);
+}
+
+/* ---- Flashcard (fókusz-mód: stabil zónák) ---- */
+.flashcard {
+  display: flex;
+  flex-direction: column;
+  min-height: 22rem;
+  padding: var(--sp-xl);
+}
+.flashcard__body {
+  flex: 1;
+}
+.flashcard__question {
+  margin-top: var(--sp-sm);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--c-ink);
+}
+.flashcard__answer {
+  margin-top: var(--sp-lg);
+  padding-top: var(--sp-lg);
+  border-top: 1px solid var(--c-border);
+  animation: answerIn var(--dur-base) var(--ease);
+}
+.flashcard__answer-label {
+  color: var(--c-proof);
+}
+.flashcard__answer-text {
+  margin-top: var(--sp-xs);
+  line-height: 1.6;
+  color: var(--c-ink);
+}
+@keyframes answerIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashcard__answer {
+    animation: none;
+  }
+}
+
+/* Alsó zóna — fix hely a felfedés / értékelés gomboknak */
+.flashcard__foot {
+  margin-top: var(--sp-lg);
+  padding-top: var(--sp-lg);
+  border-top: 1px solid var(--c-border);
+}
+.flashcard__reveal {
+  width: 100%;
+}
+.flashcard__grade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  flex-wrap: wrap;
+}
+.flashcard__grade-q {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+.flashcard__grade-btns {
+  display: flex;
+  gap: var(--sp-sm);
+}
+
+/* ---- Összegzés ---- */
+.summary {
+  padding: var(--sp-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-md);
+}
+.summary__score {
+  font-variant-numeric: tabular-nums;
+}
+.summary__pct {
+  color: var(--c-ink-muted);
+  font-weight: 600;
+}
+.summary__line {
+  color: var(--c-ink-muted);
+}
+.summary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm);
+  justify-content: center;
+  margin-top: var(--sp-sm);
+}
+.summary__hint {
+  margin-top: var(--sp-md);
+  font-size: var(--fs-sm);
+  color: var(--c-ink-muted);
+}

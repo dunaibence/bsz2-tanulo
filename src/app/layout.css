@@ -1,0 +1,102 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---- Felső navigáció ---- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: oklch(1 0 0 / 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-border);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-lg);
+  height: 60px;
+}
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--c-ink);
+  border-radius: var(--r-md);
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.nav__brand:hover {
+  opacity: 0.85;
+}
+.nav__brand:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.nav__brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--r-sm);
+  background: var(--c-accent);
+  color: var(--c-accent-ink);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.nav__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.nav__brand-name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+}
+.nav__brand-sub {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--c-ink-muted);
+  letter-spacing: 0.01em;
+}
+.nav__links {
+  display: flex;
+  gap: var(--sp-xs);
+  margin-left: auto;
+}
+.nav__link {
+  padding: 0.45em 0.85em;
+  border-radius: var(--r-sm);
+  color: var(--c-ink-muted);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.nav__link:hover {
+  background: var(--c-surface-sunken);
+  color: var(--c-ink);
+}
+.nav__link.is-active {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-hover);
+}
+
+/* ---- Fő tartalom ---- */
+.app-main {
+  flex: 1;
+  padding-block: var(--sp-xl);
+}
+
+/* ---- Lábléc ---- */
+.app-footer {
+  border-top: 1px solid var(--c-border);
+  padding-block: var(--sp-lg);
+  color: var(--c-ink-muted);
+  font-size: var(--fs-sm);
+}

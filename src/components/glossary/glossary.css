@@ -1,0 +1,103 @@
+/* ---- Fogalom-hivatkozás (szaggatott aláhúzás + tooltip) ---- */
+.glossary-term {
+  position: relative;
+  /* A KaTeX-darabok és a tooltip helyes igazítása miatt inline. */
+  cursor: help;
+  border-bottom: 1.5px dashed var(--c-accent);
+  /* A szaggatás kicsit elválik a szövegtől. */
+  text-underline-offset: 3px;
+  outline: none;
+}
+.glossary-term__label {
+  color: inherit;
+}
+.glossary-term:hover .glossary-term__label,
+.glossary-term:focus-visible .glossary-term__label {
+  color: var(--c-accent-hover);
+}
+
+/* A felbukkanó panel: alapból rejtve. */
+.glossary-term__tip {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(22rem, 80vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-popover);
+  /* Olvasható, normál tördelésű szöveg a tooltipben. */
+  white-space: normal;
+  text-align: left;
+  line-height: 1.5;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  cursor: default;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  /* Eltűnéskor késleltetünk, hogy az egér át tudjon menni a panelre/linkre. */
+  transition: opacity 0.14s ease, transform 0.14s ease,
+    visibility 0s linear 0.22s;
+}
+/* Ha a panel jobb széle kilógna, jobbra horgonyozzuk. */
+.glossary-term__tip {
+  left: auto;
+  right: 0;
+}
+
+/* Láthatatlan "híd" a kifejezés és a panel közötti rés kitöltésére,
+   hogy az egér ne hagyja el a hover-területet, amíg felfelé húzod. */
+.glossary-term__tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.glossary-term:hover .glossary-term__tip,
+.glossary-term:focus-within .glossary-term__tip,
+.glossary-term:focus-visible .glossary-term__tip,
+.glossary-term__tip:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  /* Megjelenéskor azonnal látszik (nincs delay). */
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s;
+}
+
+.glossary-term__name {
+  font-weight: 700;
+  color: var(--c-accent-hover);
+}
+.glossary-term__desc {
+  color: var(--c-ink);
+}
+.glossary-term__link {
+  margin-top: var(--sp-xs);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--c-accent);
+  text-decoration: none;
+}
+.glossary-term__link:hover {
+  text-decoration: underline;
+}
+
+/* Mozgáscsökkentés tisztelete. */
+@media (prefers-reduced-motion: reduce) {
+  .glossary-term__tip {
+    transition: none;
+    transform: none;
+  }
+}
