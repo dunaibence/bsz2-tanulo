@@ -521,7 +521,7 @@ Az Euler-oldalon a tétel **teljes karakterizációt** ad: a fokszámok paritás
       text: "A csúcstörléses feltétel **csak szükséges**, nem elégséges: vele csak a NEMlétet lehet bizonyítani. A Petersen-gráf teljesíti, mégsincs benne Hamilton-kör.",
     },
     {
-      text: "Dirac és Ore **csak elégséges** feltételek, és **csak egyszerű gráfra, $n\\ge 3$ esetén**. Diracból következik Ore (mert $n/2+n/2=n$), fordítva nem.",
+      text: "Dirac és Ore **csak elégséges** feltételek, és **csak egyszerű gráfra, $n\\ge 3$ esetén**. Vigyázat a megfogalmazással: **Dirac feltételéből következik Ore feltétele** (mert $n/2+n/2=n$), fordítva nem — ezért **Ore tétele az általánosabb**, és **Dirac tétele Ore tételének következménye**.",
     },
     {
       text: "Euler tétele **összefüggő** gráfra szól. Több különálló kör uniójában minden fok páros, mégsincs Euler-körséta — mert a komponensek között nincs átjárás (izolált pontoktól eltekintve).",
@@ -548,7 +548,7 @@ Az Euler-oldalon a tétel **teljes karakterizációt** ad: a fokszámok paritás
       id: "03-q3",
       question: "Mit mond Dirac és Ore tétele, és mi köztük a kapcsolat?",
       answer:
-        "Ore: ha n ≥ 3 egyszerű gráfban minden nemszomszédos u,v párra d(u)+d(v) ≥ n, akkor van Hamilton-kör. Dirac: ha minden fok ≥ n/2, akkor van Hamilton-kör. Diracból következik Ore, mert két nemszomszédos csúcsra d(u)+d(v) ≥ n/2+n/2 = n. Mindkettő csak elégséges feltétel.",
+        "Ore: ha n ≥ 3 egyszerű gráfban minden nemszomszédos u,v párra d(u)+d(v) ≥ n, akkor van Hamilton-kör. Dirac: ha minden fok ≥ n/2, akkor van Hamilton-kör. Kapcsolat: Dirac feltételéből következik Ore feltétele, mert két nemszomszédos csúcsra d(u)+d(v) ≥ n/2+n/2 = n — vagyis Ore tétele az általánosabb, és Dirac tétele Ore tételének következménye (fordítva nem igaz). Mindkettő csak elégséges feltétel.",
     },
     {
       id: "03-q4",
