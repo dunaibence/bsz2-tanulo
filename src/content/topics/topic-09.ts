@@ -61,7 +61,7 @@ const cutGraph: GraphSpec = {
 };
 
 export const topic09: Topic = {
-  id: "9",
+  id: "09",
   number: 9,
   title: "A folyamprobléma általánosításai; Menger tételei",
   fullTitle:

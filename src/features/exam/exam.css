@@ -1,0 +1,216 @@
+/* ---- Vizsgalap oldal ----
+ * Cél: a hivatalos tételsor (LaTeX-szedésű PDF) hű újraszedése, hogy a
+ * felhasználó papíron is ráismerjen, DE minden fontos elemre tooltip kerül.
+ */
+
+.exam-head {
+  max-width: var(--measure);
+  margin-inline: auto;
+  margin-block: var(--sp-xl) var(--sp-lg);
+  text-align: center;
+}
+.exam-head h1 {
+  margin-block: var(--sp-xs) var(--sp-sm);
+}
+.exam-head__lead {
+  color: var(--c-ink-muted);
+}
+
+/* A "papír" — LaTeX-cikk kinézet: fehér lap, szedett (serif) betű, sorkizárt. */
+.exam-sheet {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(var(--sp-lg), 5vw, var(--sp-xxl)) clamp(var(--sp-lg), 6vw, calc(var(--sp-xxl) + 16px));
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-card);
+
+  /* Szedett, "vizsgalapos" tipográfia. A KaTeX_Main pontosan a képletek
+     betűje, így a szöveg és a $...$ képletek egységesen néznek ki. */
+  font-family: "Latin Modern Roman", KaTeX_Main, "Computer Modern",
+    Georgia, "Times New Roman", serif;
+  color: oklch(0.18 0.01 260);
+  font-size: 1.075rem;
+  line-height: 1.6;
+}
+
+.exam-sheet__title {
+  text-align: center;
+  margin-bottom: var(--sp-xl);
+}
+.exam-sheet__title h2 {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+.exam-sheet__title p {
+  margin: var(--sp-xs) 0 0;
+  font-size: 1.05rem;
+}
+
+.exam-sheet__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: none;
+}
+
+.exam-item {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.05rem;
+  scroll-margin-top: 5rem;
+}
+.exam-item:last-child {
+  margin-bottom: 0;
+}
+.exam-item__num {
+  flex: 0 0 auto;
+  font-weight: 700;
+  min-width: 1.6rem;
+}
+.exam-item__text {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* A félkövér (kötelező) részek — mint a PDF-en. */
+.exam-bold {
+  font-weight: 700;
+}
+
+/* ---- Interaktív "forró pont": az elem, amire ráhúzva magyarázat jön ---- */
+.exam-hot {
+  position: relative;
+  cursor: help;
+  /* Finom, szedéshez illő kiemelés: pontozott aláhúzás. */
+  border-bottom: 1.5px dotted var(--c-accent);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+  transition: background var(--dur-fast) var(--ease);
+  outline: none;
+}
+.exam-hot--bold .exam-hot__label {
+  font-weight: 700;
+}
+.exam-hot:hover,
+.exam-hot:focus-visible {
+  background: var(--c-accent-soft);
+}
+.exam-hot:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+/* Felbukkanó magyarázó panel — alapból rejtve. */
+.exam-hot__tip {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(24rem, 82vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-xs);
+  padding: var(--sp-sm) var(--sp-md);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-popover);
+
+  /* A panel VISSZAVÁLT a normál felületi (sans) tipográfiára — jól olvasható. */
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--c-ink);
+  text-align: left;
+  white-space: normal;
+  hyphens: none;
+  cursor: default;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease,
+    visibility 0s linear 0.22s;
+}
+/* Ha kilógna jobbra, jobbra horgonyozzuk. */
+.exam-hot__tip {
+  left: auto;
+  right: 0;
+}
+/* Láthatatlan híd a rés kitöltésére (ne essen szét a hover). */
+.exam-hot__tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.exam-hot:hover .exam-hot__tip,
+.exam-hot:focus-within .exam-hot__tip,
+.exam-hot:focus-visible .exam-hot__tip,
+.exam-hot__tip:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s;
+}
+
+.exam-hot__tip-head {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-accent-hover);
+}
+.exam-hot__tip-body {
+  color: var(--c-ink);
+}
+.exam-hot__tip-link {
+  margin-top: var(--sp-xs);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--c-accent);
+  text-decoration: none;
+}
+.exam-hot__tip-link:hover {
+  text-decoration: underline;
+}
+
+.exam-foot {
+  max-width: 46rem;
+  margin: var(--sp-lg) auto var(--sp-xxl);
+  color: var(--c-ink-muted);
+  font-size: var(--fs-sm);
+}
+
+/* A lapon a KaTeX inline képletek illeszkedjenek a szedett szöveghez. */
+.exam-sheet .math-inline {
+  font-size: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-hot__tip {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .exam-sheet {
+    padding: var(--sp-lg) var(--sp-md);
+    font-size: 1rem;
+  }
+  .exam-item__text {
+    text-align: left;
+  }
+}

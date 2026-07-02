@@ -369,7 +369,7 @@ export const simpleTopics: Record<string, SimpleTopicContent> = {
     ],
   },
 
-  "9": {
+  "09": {
     oralOpening:
       "A tétel azt magyarázza, hogyan lehet több egymástól független utat találni két csúcs között. A kulcsötlet: ezt [[maximalis-folyam|maximális folyamként]] is meg lehet oldani.",
     definitionBodies: [

@@ -387,7 +387,7 @@ export const glossary: Record<string, GlossaryEntry> = {
     term: "maximális folyam",
     short:
       "Forrásból (s) nyelőbe (t) küldhető legnagyobb folyam egy kapacitásos hálózatban; a javítóutas (Ford–Fulkerson) algoritmus számolja.",
-    topicId: "9",
+    topicId: "09",
     anchor: "tetelek",
   },
   "ford-fulkerson": {
@@ -401,57 +401,57 @@ export const glossary: Record<string, GlossaryEntry> = {
     term: "javítóutas algoritmus",
     short:
       "A maximális folyamot iteratívan építi: amíg van javítóút a maradékhálózatban, növeli rajta a folyamot.",
-    topicId: "9",
+    topicId: "09",
     anchor: "tetelek",
   },
   eldiszjunkt: {
     term: "éldiszjunkt utak",
     short:
       "Olyan s→t utak, amelyek közül semelyik kettőnek nincs közös ÉLe.",
-    topicId: "9",
+    topicId: "09",
   },
   pontdiszjunkt: {
     term: "pontdiszjunkt utak",
     short:
       "Olyan s→t utak, amelyek közül semelyik kettőnek nincs s-től és t-től különböző közös CSÚCSa. Erősebb az éldiszjunktnál.",
-    topicId: "9",
+    topicId: "09",
   },
   "lefogo-elhalmaz": {
     term: "utakat lefogó élhalmaz",
     short:
       "Élek halmaza, amelyet elhagyva nincs többé s→t út; minden ilyen út tartalmaz belőle élt.",
-    topicId: "9",
+    topicId: "09",
   },
   "lefogo-csucshalmaz": {
     term: "utakat lefogó csúcshalmaz",
     short:
       "s-et és t-t nem tartalmazó csúcshalmaz, amelyet elhagyva nincs többé s→t út.",
-    topicId: "9",
+    topicId: "09",
   },
   menger: {
     term: "Menger tétele",
     short:
       "Két csúcs közti diszjunkt utak maximális száma egyenlő az utakat lefogó (él- vagy csúcs-) halmaz minimális méretével.",
-    topicId: "9",
+    topicId: "09",
     anchor: "tetelek",
   },
   "lambda-st": {
     term: "λ_G(s,t)",
     short:
       "Az s-ből t-be vezető éldiszjunkt utak maximális száma. Menger szerint = a lefogó élhalmazok minimális mérete.",
-    topicId: "9",
+    topicId: "09",
   },
   "kappa-st": {
     term: "κ_G(s,t)",
     short:
       "Az s-ből t-be vezető pontdiszjunkt utak maximális száma. Mindig κ_G(s,t) ≤ λ_G(s,t).",
-    topicId: "9",
+    topicId: "09",
   },
   "pont-szethuzas": {
     term: "pont-széthúzás",
     short:
       "A c(v) kapacitású v csúcsot egy (v₁,v₂) éllé bontjuk (befutó élek v₁-be, kilépők v₂-ből); a pontdiszjunkt Menger-tételek kulcstrükkje.",
-    topicId: "9",
+    topicId: "09",
     anchor: "tetelek",
   },
 

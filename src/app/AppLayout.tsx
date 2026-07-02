@@ -24,6 +24,9 @@ export function AppLayout() {
             <NavLink to="/gyakorlas" className={linkClass}>
               Gyakorlás
             </NavLink>
+            <NavLink to="/vizsgalap" className={linkClass}>
+              Vizsgalap
+            </NavLink>
           </nav>
         </Container>
       </header>

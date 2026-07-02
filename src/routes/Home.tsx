@@ -42,6 +42,17 @@ export function Home() {
             </p>
           </Card>
         </Link>
+
+        <Link to="/vizsgalap" className="home-card-link">
+          <Card className="home-card">
+            <h2>Vizsgalap</h2>
+            <p className="prose">
+              A vizsgán kiosztott tételsor pontos mása. Húzd rá az egeret a
+              fontos részekre — megmutatja, mit kérdezhetnek ott, hogy papíron
+              is bevillanjanak a lényeges dolgok.
+            </p>
+          </Card>
+        </Link>
       </div>
     </Container>
   );
