@@ -134,5 +134,11 @@ export function useProgress(topicId: string) {
     [state],
   );
 
-  return { get, cycle, reset, topicSummary };
+  /** Összesítés az aktuális tételre; a `total` a hívó adja (követhető egységek). */
+  const summary = useCallback(
+    (total: number): ProgressSummary => topicSummary(topicId, total),
+    [topicId, topicSummary],
+  );
+
+  return { get, cycle, reset, summary, topicSummary };
 }

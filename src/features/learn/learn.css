@@ -529,8 +529,9 @@
 }
 .pitfall::before {
   content: "⚠";
-  margin-right: 0.5em;
   color: var(--c-warning);
+  flex-shrink: 0;
+  margin-top: 0.08em;
 }
 
 /* Placeholder + CTA */
@@ -637,6 +638,9 @@
 }
 .pitfall .progress-check {
   margin-top: 3px;
+}
+.pitfall__text {
+  min-width: 0;
 }
 
 /* ---- TOC szekció-számláló ---- */

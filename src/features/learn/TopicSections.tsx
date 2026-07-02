@@ -52,7 +52,7 @@ export function Section({
       </div>
       {title && (
         <p className="topic-section__title">
-          <RichTextView value={title} />
+          <RichTextView value={title} autoGlossary={false} />
         </p>
       )}
       {children}
@@ -107,7 +107,7 @@ export function DefinitionList({
                 onCycle={() => progress.cycle(`def-${i}`)}
               />
             )}
-            <RichTextView value={d.term} />
+            <RichTextView value={d.term} autoGlossary={false} />
           </dt>
           <dd className="def__body">
             <RichTextView value={simpleBodies?.[i] ?? d.body} />
@@ -141,7 +141,7 @@ export function TheoremList({
                 onCycle={() => progress.cycle(`thm-${i}`)}
               />
             )}
-            <RichTextView value={t.name} />
+            <RichTextView value={t.name} autoGlossary={false} />
           </h3>
           <p className="thm__statement">
             <RichTextView value={simple?.statement ?? t.statement} />
@@ -189,7 +189,9 @@ export function PitfallList({
               onCycle={() => progress.cycle(`pitfall-${i}`)}
             />
           )}
-          <RichTextView value={p.text} />
+          <span className="pitfall__text">
+            <RichTextView value={p.text} />
+          </span>
         </li>
       ))}
     </ul>

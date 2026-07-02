@@ -48,7 +48,7 @@ export function GraphCanvas({ spec, step }: GraphCanvasProps) {
     <figure className="graph">
       {spec.title && (
         <figcaption className="graph__title">
-          <RichTextView value={spec.title} />
+          <RichTextView value={spec.title} autoGlossary={false} />
         </figcaption>
       )}
       <svg

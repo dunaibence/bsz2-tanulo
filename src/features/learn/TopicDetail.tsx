@@ -195,7 +195,7 @@ export function TopicDetail() {
           <h1>{stripMarkup(topic.title)}</h1>
           {topic.fullTitle && (
             <p className="prose topic-header__full">
-              <RichTextView value={topic.fullTitle} />
+              <RichTextView value={topic.fullTitle} autoGlossary={false} />
             </p>
           )}
         </header>
