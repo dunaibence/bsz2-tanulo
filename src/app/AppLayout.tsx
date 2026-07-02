@@ -10,11 +10,11 @@ export function AppLayout() {
     <div className="app-shell">
       <header className="nav">
         <Container className="nav__inner">
-          <NavLink to="/" className="nav__brand" aria-label="BSZ2 Tanuló — kezdőlap">
+          <NavLink to="/" className="nav__brand" aria-label="BSZ2 Vizsgafelkészítő — kezdőlap">
             <span className="nav__brand-mark" aria-hidden="true">BSZ2</span>
             <span className="nav__brand-text">
-              <span className="nav__brand-name">Tanuló</span>
-              <span className="nav__brand-sub">Számításelmélet II.</span>
+              <span className="nav__brand-name">Vizsgafelkészítő</span>
+              <span className="nav__brand-sub">Bevezetés a Számításelméletbe II.</span>
             </span>
           </NavLink>
           <nav className="nav__links" aria-label="Fő navigáció">

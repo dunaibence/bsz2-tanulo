@@ -1,11 +1,10 @@
 import { Link } from "react-router-dom";
 import { Container, Card } from "../components/ui";
-import { topics, readyTopics } from "../content/registry";
+import { topics } from "../content/registry";
 import "./home.css";
 
 export function Home() {
   const total = topics.length;
-  const ready = readyTopics().length;
 
   return (
     <Container>
@@ -15,10 +14,10 @@ export function Home() {
           Teljes szóbeli vizsgafelkészülés egy helyen
         </h1>
         <p className="prose home-hero__lead">
-          A {total} vizsgatétel érthető kidolgozása LaTeX-képletekkel és
-          interaktív gráf-vizualizációkkal, plusz egy gyakorló modul a
-          szúrópróba-kérdésekre — hogy jegyzet nélkül, magabiztosan fel tudd
-          mondani a tételeket.
+          Mind a {total} tétel egy helyen, érthetően elmagyarázva — a gráfok
+          működését lépésről lépésre végignézheted, majd kérdésekkel le is
+          tesztelheted magad. Hogy a szóbelin jegyzet nélkül, magabiztosan
+          mondd fel a tételeket.
         </p>
       </section>
 
@@ -27,12 +26,9 @@ export function Home() {
           <Card className="home-card">
             <h2>Tanulás</h2>
             <p className="prose">
-              Tételek definíciókkal, tételekkel, bizonyítás-vázakkal és
-              vizuális gráf-példákkal. A megértésre hangolva.
+              Vedd át a tételeket lépésről lépésre: mit mondj a szóbelin, miért
+              igaz, és hogyan néz ki mindez a gráfokon.
             </p>
-            <span className="home-card__meta">
-              {ready} / {total} tétel kidolgozva
-            </span>
           </Card>
         </Link>
 
@@ -40,10 +36,10 @@ export function Home() {
           <Card className="home-card">
             <h2>Gyakorlás</h2>
             <p className="prose">
-              Szúrópróba-kérdések öntesztként: kérdés, válasz felfedése,
-              önértékelés. A gyenge pontok célzott ismétlése.
+              Tedd próbára magad: megkapod a kérdést, válaszolsz fejből, majd
+              felfeded a megoldást. Így kiderül, mit tudsz már biztosan, és mit
+              érdemes még átnézned.
             </p>
-            <span className="home-card__meta">Önteszt minden kidolgozott tételből</span>
           </Card>
         </Link>
       </div>

@@ -1,9 +1,36 @@
 import { Link } from "react-router-dom";
 import { Container, Card, Badge } from "../../components/ui";
 import { topics } from "../../content/registry";
+import { useProgress, progressRatio } from "../../lib/useProgress";
+import { stripMarkup } from "../../lib/stripMarkup";
 import "./learn.css";
 
+/** Egy tétel követhető egységeinek száma (definíció + tétel + buktató). */
+function trackableCount(t: (typeof topics)[number]): number {
+  return (
+    (t.definitions?.length ?? 0) +
+    (t.theorems?.length ?? 0) +
+    (t.pitfalls?.length ?? 0)
+  );
+}
+
+function ProgressRing({ ratio }: { ratio: number }) {
+  const pct = Math.round(ratio * 100);
+  const deg = Math.round(ratio * 360);
+  return (
+    <span
+      className={`progress-ring ${pct >= 100 ? "is-complete" : ""}`}
+      style={{ ["--deg" as string]: `${deg}deg` }}
+      aria-label={`Haladás: ${pct}%`}
+      title={`Haladás: ${pct}%`}
+    >
+      <span className="progress-ring__label">{pct}%</span>
+    </span>
+  );
+}
+
 export function LearnList() {
+  const { topicSummary } = useProgress("");
   return (
     <Container>
       <header className="learn-head">
@@ -19,14 +46,17 @@ export function LearnList() {
       <ol className="topic-list">
         {topics.map((t) => {
           const ready = t.status === "ready";
+          const total = trackableCount(t);
+          const ratio =
+            ready && total > 0
+              ? progressRatio(topicSummary(t.id, total))
+              : 0;
           const inner = (
             <Card className={`topic-row ${ready ? "" : "topic-row--planned"}`}>
               <span className="topic-row__num">{t.number}</span>
-              <span className="topic-row__title">{t.title}</span>
+              <span className="topic-row__title">{stripMarkup(t.title)}</span>
               {ready ? (
-                <Badge tone="ready" dot>
-                  Kész
-                </Badge>
+                total > 0 && <ProgressRing ratio={ratio} />
               ) : (
                 <Badge tone="planned">Kidolgozás alatt</Badge>
               )}

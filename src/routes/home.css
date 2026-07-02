@@ -37,10 +37,3 @@
   box-shadow: var(--shadow-popover);
   border-color: var(--c-border-strong);
 }
-.home-card__meta {
-  margin-top: auto;
-  padding-top: var(--sp-sm);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--c-accent-hover);
-}

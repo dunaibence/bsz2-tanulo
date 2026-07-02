@@ -5,7 +5,15 @@ import type {
   RichText,
 } from "../../content/types";
 import type { SimpleTheoremText } from "../../content/simpleMode";
+import type { Status } from "../../lib/useProgress";
 import { RichTextView, Latex } from "../../components/math";
+import { ProgressCheck } from "./ProgressCheck";
+
+/** Elem-szintű haladás elérése/váltása (a `data-scroll-anchor` kulcs alapján). */
+export interface ProgressApi {
+  get: (anchorId: string) => Status | undefined;
+  cycle: (anchorId: string) => void;
+}
 
 type SectionVariant =
   | "opening"
@@ -82,15 +90,23 @@ export function OralOpening({ text }: { text: RichText }) {
 export function DefinitionList({
   items,
   simpleBodies,
+  progress,
 }: {
   items: Definition[];
   simpleBodies?: RichText[];
+  progress?: ProgressApi;
 }) {
   return (
     <dl className="def-list">
       {items.map((d, i) => (
         <div className="def" key={i} data-scroll-anchor={`def-${i}`}>
           <dt className="def__term">
+            {progress && (
+              <ProgressCheck
+                status={progress.get(`def-${i}`)}
+                onCycle={() => progress.cycle(`def-${i}`)}
+              />
+            )}
             <RichTextView value={d.term} />
           </dt>
           <dd className="def__body">
@@ -106,9 +122,11 @@ export function DefinitionList({
 export function TheoremList({
   items,
   simpleTheorems,
+  progress,
 }: {
   items: Theorem[];
   simpleTheorems?: SimpleTheoremText[];
+  progress?: ProgressApi;
 }) {
   return (
     <div className="thm-list">
@@ -117,6 +135,12 @@ export function TheoremList({
         return (
         <article className="thm" key={i} data-scroll-anchor={`thm-${i}`}>
           <h3 className="thm__name">
+            {progress && (
+              <ProgressCheck
+                status={progress.get(`thm-${i}`)}
+                onCycle={() => progress.cycle(`thm-${i}`)}
+              />
+            )}
             <RichTextView value={t.name} />
           </h3>
           <p className="thm__statement">
@@ -148,11 +172,23 @@ export function TheoremList({
   );
 }
 
-export function PitfallList({ items }: { items: Pitfall[] }) {
+export function PitfallList({
+  items,
+  progress,
+}: {
+  items: Pitfall[];
+  progress?: ProgressApi;
+}) {
   return (
     <ul className="pitfall-list">
       {items.map((p, i) => (
         <li key={i} className="pitfall" data-scroll-anchor={`pitfall-${i}`}>
+          {progress && (
+            <ProgressCheck
+              status={progress.get(`pitfall-${i}`)}
+              onCycle={() => progress.cycle(`pitfall-${i}`)}
+            />
+          )}
           <RichTextView value={p.text} />
         </li>
       ))}

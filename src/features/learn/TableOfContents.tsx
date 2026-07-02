@@ -4,6 +4,8 @@ export interface TocEntry {
   id: string;
   label: string;
   variant: string;
+  /** Opcionális haladás-összesítés a szekcióra (jelölhető szekcióknál). */
+  progress?: { known: number; unsure: number; total: number };
 }
 
 export function TableOfContents({ entries }: { entries: TocEntry[] }) {
@@ -35,7 +37,24 @@ export function TableOfContents({ entries }: { entries: TocEntry[] }) {
               }}
             >
               <span className="toc__dot" aria-hidden="true" />
-              {e.label}
+              <span className="toc__label">{e.label}</span>
+              {e.progress && e.progress.total > 0 && (
+                <span
+                  className={`toc__count ${
+                    e.progress.known >= e.progress.total ? "is-complete" : ""
+                  }`}
+                  aria-label={`${e.progress.known} a ${e.progress.total} elemből megértve${
+                    e.progress.unsure > 0
+                      ? `, ${e.progress.unsure} bizonytalan`
+                      : ""
+                  }`}
+                >
+                  {e.progress.known}/{e.progress.total}
+                  {e.progress.unsure > 0 && (
+                    <span className="toc__unsure-dot" aria-hidden="true" />
+                  )}
+                </span>
+              )}
             </a>
           </li>
         ))}

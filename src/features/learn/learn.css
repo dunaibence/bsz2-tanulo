@@ -547,3 +547,186 @@
   padding-top: var(--sp-lg);
   border-top: 1px solid var(--c-border);
 }
+
+/* ---- Haladás-követés (elem-szintű megértés-jelölés) ---- */
+
+/* A def__term fejsora a jelölőt és a (többsoros) címet igazítja: a gomb az
+ * ELSŐ sor optikai közepéhez kerül, nem a teljes blokk közepéhez. */
+.def__term {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+/* 3-állapotú jelölő gomb: alapból halvány, aktív állapotban hangsúlyos. */
+.progress-check {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--c-border-strong);
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  color: var(--c-surface);
+  cursor: pointer;
+  line-height: 1;
+  font-size: 0.75rem;
+  font-weight: 800;
+  align-self: flex-start;
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+}
+.progress-check--untouched {
+  opacity: 0.5;
+}
+.progress-check--untouched:hover {
+  opacity: 1;
+  border-color: var(--c-accent);
+}
+.progress-check--known {
+  background: var(--c-success);
+  border-color: var(--c-success);
+  color: #fff;
+}
+.progress-check--unsure {
+  background: var(--c-warning);
+  border-color: var(--c-warning);
+  color: #fff;
+}
+.progress-check:hover {
+  transform: scale(1.08);
+}
+.progress-check:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.progress-check__glyph {
+  transform: translateY(-0.02em);
+}
+
+/* A gomb (20px) az első szövegsor közepére hangolva: margin-top = (sor - gomb)/2.
+ * def: (22.4-20)/2≈1.2px · thm: (23-20)/2≈1.5px · pitfall: (26.4-20)/2≈3.2px */
+.def__term .progress-check {
+  margin-top: 1px;
+}
+
+/* Tétel-fej: a marker-pötty (::before) és a cím mellé; első sorhoz igazítva. */
+.thm__name {
+  align-items: flex-start;
+}
+.thm__name .progress-check {
+  margin-top: 2px;
+}
+/* A pipa átveszi a vezető-marker szerepét: ha van jelölő, a dekoratív
+ * ibolya pötty elmarad (nincs két kör egymás mellett; a definíciókkal is
+ * konzisztens, ahol nincs pötty a cím előtt). */
+.thm__name:has(.progress-check)::before {
+  display: none;
+}
+
+/* Buktató: jelölő + ⚠ + szöveg egy sorban, első sorhoz igazítva. */
+.pitfall {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+}
+.pitfall .progress-check {
+  margin-top: 3px;
+}
+
+/* ---- TOC szekció-számláló ---- */
+.toc__label {
+  flex: 1;
+  min-width: 0;
+}
+.toc__count {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink-muted);
+  letter-spacing: 0.02em;
+}
+.toc__count.is-complete {
+  color: var(--c-success);
+}
+.toc__unsure-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-full);
+  background: var(--c-warning);
+  flex-shrink: 0;
+}
+
+/* ---- Haladás visszaállítása gomb (aside) ---- */
+.progress-reset {
+  margin-top: var(--sp-lg);
+  padding: 0.4em 0.8em;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-muted);
+  background: transparent;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+}
+.progress-reset:hover {
+  color: var(--c-danger);
+  border-color: var(--c-danger);
+}
+.progress-reset:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+/* ---- Tétellista haladás-gyűrű ---- */
+.progress-ring {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--r-full);
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--c-accent) var(--deg, 0deg),
+    var(--c-border) var(--deg, 0deg)
+  );
+}
+.progress-ring.is-complete {
+  background: conic-gradient(var(--c-success) 360deg, var(--c-success) 360deg);
+}
+.progress-ring__label {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  display: grid;
+  place-items: center;
+  font-size: 0.625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-ink-muted);
+}
+.progress-ring.is-complete .progress-ring__label {
+  color: var(--c-success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-check,
+  .progress-check:hover {
+    transition: none;
+    transform: none;
+  }
+}

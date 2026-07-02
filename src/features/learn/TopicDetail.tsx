@@ -5,6 +5,8 @@ import { StepPlayer } from "../../components/graph";
 import { RichTextView } from "../../components/math";
 import { getTopic, topics } from "../../content/registry";
 import { getSimpleTopic } from "../../content/simpleMode";
+import { useProgress } from "../../lib/useProgress";
+import { stripMarkup } from "../../lib/stripMarkup";
 import {
   Section,
   OralOpening,
@@ -14,36 +16,6 @@ import {
 } from "./TopicSections";
 import { TableOfContents, type TocEntry } from "./TableOfContents";
 import "./learn.css";
-
-/**
- * A TOC-címkékhez (sima szöveg) eltávolítjuk a `$...$`, `**...**` és
- * `[[...]]` jelöléseket, hogy a sidebar olvasható maradjon.
- */
-function stripMarkup(s: string): string {
-  const subscriptDigits = "₀₁₂₃₄₅₆₇₈₉";
-  const toSubscript = (value: string) =>
-    value.replace(/\d/g, (d) => subscriptDigits[Number(d)]);
-
-  return s
-    .replace(/\$([^$]+)\$/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, k, d) => d ?? k)
-    // A TOC sima szöveg: KaTeX nincs benne, ezért a gyakori jelöléseket
-    // olvasható unicode formára hozzuk.
-    .replace(/\\lambda/g, "λ")
-    .replace(/\\kappa/g, "κ")
-    .replace(/\\varrho/g, "ϱ")
-    .replace(/\\rho/g, "ρ")
-    .replace(/\\nu/g, "ν")
-    .replace(/\\tau/g, "τ")
-    .replace(/\\alpha/g, "α")
-    .replace(/\\chi/g, "χ")
-    .replace(/\\omega/g, "ω")
-    .replace(/\\Delta/g, "Δ")
-    // Egyszerű alsóindex: C_6 → C₆, K_{3,3} → K₃,₃.
-    .replace(/_\{([^}]+)\}/g, (_, value) => toSubscript(value))
-    .replace(/_(\d)/g, (_, d) => subscriptDigits[Number(d)]);
-}
 
 export function TopicDetail() {
   const { id } = useParams();
@@ -55,6 +27,9 @@ export function TopicDetail() {
   });
   const topic = id ? getTopic(id) : undefined;
   const simpleContent = topic ? getSimpleTopic(topic.id) : undefined;
+  // A hookot feltétel nélkül hívjuk (React-szabály); üres id-ra is biztonságos.
+  const { get, cycle, reset } = useProgress(topic?.id ?? "");
+  const progress = { get, cycle };
   const isSimpleMode = viewMode === "simple" && Boolean(simpleContent);
   const pendingScrollRestore = useRef<{ anchor: string; top: number } | null>(null);
 
@@ -139,7 +114,7 @@ export function TopicDetail() {
           ← Tételek
         </Link>
         <p className="eyebrow">{topic.number}. tétel</p>
-        <h1>{topic.title}</h1>
+        <h1>{stripMarkup(topic.title)}</h1>
         <div className="topic-placeholder">
           <Badge tone="planned">Kidolgozás alatt</Badge>
           <p className="prose">
@@ -158,10 +133,32 @@ export function TopicDetail() {
   const toc: TocEntry[] = [];
   if (topic.oralOpening)
     toc.push({ id: "nyitas", label: "Szóbeli nyitás", variant: "opening" });
+  // Szekció-szintű haladás-összesítés a `data-scroll-anchor` kulcsokból.
+  function sectionProgress(prefix: string, count: number) {
+    let known = 0;
+    let unsure = 0;
+    for (let i = 0; i < count; i += 1) {
+      const s = get(`${prefix}-${i}`);
+      if (s === "known") known += 1;
+      else if (s === "unsure") unsure += 1;
+    }
+    return { known, unsure, total: count };
+  }
+
   if (topic.definitions?.length)
-    toc.push({ id: "definiciok", label: "Definíciók", variant: "def" });
+    toc.push({
+      id: "definiciok",
+      label: "Definíciók",
+      variant: "def",
+      progress: sectionProgress("def", topic.definitions.length),
+    });
   if (topic.theorems?.length)
-    toc.push({ id: "tetelek", label: "Tételek", variant: "thm" });
+    toc.push({
+      id: "tetelek",
+      label: "Tételek",
+      variant: "thm",
+      progress: sectionProgress("thm", topic.theorems.length),
+    });
   topic.graphs?.forEach((g, i) =>
     toc.push({
       id: `vizualizacio-${i}`,
@@ -170,7 +167,12 @@ export function TopicDetail() {
     }),
   );
   if (topic.pitfalls?.length)
-    toc.push({ id: "buktatok", label: "Vizsgán figyelj", variant: "pitfall" });
+    toc.push({
+      id: "buktatok",
+      label: "Vizsgán figyelj",
+      variant: "pitfall",
+      progress: sectionProgress("pitfall", topic.pitfalls.length),
+    });
 
   // Prev / next tétel (csak kidolgozottak között).
   const idx = topics.findIndex((t) => t.id === topic.id);
@@ -190,7 +192,7 @@ export function TopicDetail() {
           <div className="topic-header__bar">
             <p className="eyebrow">{topic.number}. tétel</p>
           </div>
-          <h1>{topic.title}</h1>
+          <h1>{stripMarkup(topic.title)}</h1>
           {topic.fullTitle && (
             <p className="prose topic-header__full">
               <RichTextView value={topic.fullTitle} />
@@ -220,6 +222,7 @@ export function TopicDetail() {
             <DefinitionList
               items={topic.definitions}
               simpleBodies={isSimpleMode ? simpleContent?.definitionBodies : undefined}
+              progress={progress}
             />
           </Section>
         )}
@@ -234,6 +237,7 @@ export function TopicDetail() {
             <TheoremList
               items={topic.theorems}
               simpleTheorems={isSimpleMode ? simpleContent?.theorems : undefined}
+              progress={progress}
             />
           </Section>
         )}
@@ -257,7 +261,7 @@ export function TopicDetail() {
             variant="pitfall"
             count={topic.pitfalls.length}
           >
-            <PitfallList items={topic.pitfalls} />
+            <PitfallList items={topic.pitfalls} progress={progress} />
           </Section>
         )}
 
@@ -266,7 +270,7 @@ export function TopicDetail() {
             <Link to={`/tanulas/${prev.id}`} className="topic-pager__link topic-pager__link--prev">
               <span className="topic-pager__dir">← Előző</span>
               <span className="topic-pager__name">
-                {prev.number}. {prev.title}
+                {prev.number}. {stripMarkup(prev.title)}
               </span>
             </Link>
           ) : (
@@ -276,7 +280,7 @@ export function TopicDetail() {
             <Link to={`/tanulas/${next.id}`} className="topic-pager__link topic-pager__link--next">
               <span className="topic-pager__dir">Következő →</span>
               <span className="topic-pager__name">
-                {next.number}. {next.title}
+                {next.number}. {stripMarkup(next.title)}
               </span>
             </Link>
           ) : (
@@ -293,6 +297,21 @@ export function TopicDetail() {
 
       <aside className="topic-aside">
         <TableOfContents entries={toc} />
+        <button
+          type="button"
+          className="progress-reset"
+          onClick={() => {
+            if (
+              window.confirm(
+                "Biztosan törlöd a jelöléseket ehhez a tételhez? Ez csak ezt a tételt érinti.",
+              )
+            ) {
+              reset();
+            }
+          }}
+        >
+          Haladás visszaállítása
+        </button>
       </aside>
 
       {simpleContent && (
