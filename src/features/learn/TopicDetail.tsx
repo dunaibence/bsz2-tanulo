@@ -5,7 +5,7 @@ import { StepPlayer } from "../../components/graph";
 import { RichTextView } from "../../components/math";
 import { getTopic, topics } from "../../content/registry";
 import { getSimpleTopic } from "../../content/simpleMode";
-import { useProgress } from "../../lib/useProgress";
+import { useProgress, progressRatio } from "../../lib/useProgress";
 import { stripMarkup } from "../../lib/stripMarkup";
 import {
   Section,
@@ -28,7 +28,7 @@ export function TopicDetail() {
   const topic = id ? getTopic(id) : undefined;
   const simpleContent = topic ? getSimpleTopic(topic.id) : undefined;
   // A hookot feltétel nélkül hívjuk (React-szabály); üres id-ra is biztonságos.
-  const { get, cycle, reset } = useProgress(topic?.id ?? "");
+  const { get, cycle, reset, summary } = useProgress(topic?.id ?? "");
   const progress = { get, cycle };
   const isSimpleMode = viewMode === "simple" && Boolean(simpleContent);
   const pendingScrollRestore = useRef<{ anchor: string; top: number } | null>(null);
@@ -174,6 +174,20 @@ export function TopicDetail() {
       progress: sectionProgress("pitfall", topic.pitfalls.length),
     });
 
+  // Tétel-szintű összesítés: mennyit értek ebből a tételből.
+  // Követhető egységek = definíciók + tételek + buktaók. Értem=1, bizonytalan=0,5.
+  const trackableTotal =
+    (topic.definitions?.length ?? 0) +
+    (topic.theorems?.length ?? 0) +
+    (topic.pitfalls?.length ?? 0);
+  const overall = summary(trackableTotal);
+  const overallPct = Math.round(progressRatio(overall) * 100);
+  const knownPct =
+    trackableTotal > 0 ? (overall.knownCount / trackableTotal) * 100 : 0;
+  const unsurePct =
+    trackableTotal > 0 ? (overall.unsureCount / trackableTotal) * 100 : 0;
+  const untouched = trackableTotal - overall.knownCount - overall.unsureCount;
+
   // Prev / next tétel (csak kidolgozottak között).
   const idx = topics.findIndex((t) => t.id === topic.id);
   const prev = topics
@@ -197,6 +211,45 @@ export function TopicDetail() {
             <p className="prose topic-header__full">
               <RichTextView value={topic.fullTitle} autoGlossary={false} />
             </p>
+          )}
+          {trackableTotal > 0 && (
+            <div
+              className={`topic-progress ${overallPct >= 100 ? "is-complete" : ""}`}
+              role="group"
+              aria-label={`Állásom ebből a tételből: ${overallPct}% — ${overall.knownCount} értve, ${overall.unsureCount} bizonytalan, ${untouched} még nincs átnézve, összesen ${trackableTotal} egység`}
+            >
+              <div className="topic-progress__head">
+                <span className="topic-progress__label">Hol tartok?</span>
+                <span className="topic-progress__pct">{overallPct}%</span>
+              </div>
+              <div
+                className="topic-progress__bar"
+                role="presentation"
+              >
+                <span
+                  className="topic-progress__seg topic-progress__seg--known"
+                  style={{ width: `${knownPct}%` }}
+                />
+                <span
+                  className="topic-progress__seg topic-progress__seg--unsure"
+                  style={{ width: `${unsurePct}%` }}
+                />
+              </div>
+              <ul className="topic-progress__legend">
+                <li className="topic-progress__key topic-progress__key--known">
+                  <span className="topic-progress__swatch" aria-hidden="true" />
+                  {overall.knownCount} értem
+                </li>
+                <li className="topic-progress__key topic-progress__key--unsure">
+                  <span className="topic-progress__swatch" aria-hidden="true" />
+                  {overall.unsureCount} bizonytalan
+                </li>
+                <li className="topic-progress__key topic-progress__key--rest">
+                  <span className="topic-progress__swatch" aria-hidden="true" />
+                  {untouched} még nem néztem
+                </li>
+              </ul>
+            </div>
           )}
         </header>
 

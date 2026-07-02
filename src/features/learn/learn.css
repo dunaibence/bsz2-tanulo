@@ -224,6 +224,100 @@
   font-size: var(--fs-sm);
 }
 
+/* ---- Tétel-szintű összesítő („Hol tartok?”) ---- */
+.topic-progress {
+  margin-top: var(--sp-md);
+  padding: var(--sp-md);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+}
+.topic-progress.is-complete {
+  border-color: var(--c-success);
+}
+.topic-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  margin-bottom: var(--sp-xs);
+}
+.topic-progress__label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-muted);
+}
+.topic-progress__pct {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-accent);
+}
+.topic-progress.is-complete .topic-progress__pct {
+  color: var(--c-success);
+}
+.topic-progress__bar {
+  display: flex;
+  height: 10px;
+  border-radius: var(--r-full);
+  background: var(--c-border);
+  overflow: hidden;
+}
+.topic-progress__seg {
+  display: block;
+  height: 100%;
+  transition: width var(--dur-mid, 0.3s) var(--ease);
+}
+.topic-progress__seg--known {
+  background: var(--c-accent);
+}
+.topic-progress.is-complete .topic-progress__seg--known {
+  background: var(--c-success);
+}
+.topic-progress__seg--unsure {
+  background: var(--c-warning);
+}
+.topic-progress__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-sm) var(--sp-md);
+  margin-top: var(--sp-sm);
+  padding: 0;
+  list-style: none;
+}
+.topic-progress__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--c-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.topic-progress__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-xs, 3px);
+  flex-shrink: 0;
+}
+.topic-progress__key--known .topic-progress__swatch {
+  background: var(--c-accent);
+}
+.topic-progress.is-complete .topic-progress__key--known .topic-progress__swatch {
+  background: var(--c-success);
+}
+.topic-progress__key--unsure .topic-progress__swatch {
+  background: var(--c-warning);
+}
+.topic-progress__key--rest .topic-progress__swatch {
+  background: var(--c-border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-progress__seg {
+    transition: none;
+  }
+}
+
 /* ---- Hivatalos / egyszerű szöveg kapcsoló ---- */
 .view-switcher {
   position: fixed;
@@ -703,10 +797,7 @@
   border-radius: var(--r-full);
   display: grid;
   place-items: center;
-  background: conic-gradient(
-    var(--c-accent) var(--deg, 0deg),
-    var(--c-border) var(--deg, 0deg)
-  );
+  background: var(--ring-bg, var(--c-border));
 }
 .progress-ring.is-complete {
   background: conic-gradient(var(--c-success) 360deg, var(--c-success) 360deg);

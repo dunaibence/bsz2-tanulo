@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Container, Card, Badge } from "../../components/ui";
 import { topics } from "../../content/registry";
-import { useProgress, progressRatio } from "../../lib/useProgress";
+import { useProgress, progressRatio, type ProgressSummary } from "../../lib/useProgress";
 import { stripMarkup } from "../../lib/stripMarkup";
 import "./learn.css";
 
@@ -14,15 +14,25 @@ function trackableCount(t: (typeof topics)[number]): number {
   );
 }
 
-function ProgressRing({ ratio }: { ratio: number }) {
-  const pct = Math.round(ratio * 100);
-  const deg = Math.round(ratio * 360);
+function ProgressRing({ summary }: { summary: ProgressSummary }) {
+  const pct = Math.round(progressRatio(summary) * 100);
+  const { knownCount, unsureCount, total } = summary;
+  // Szegmens-határok fokban: kék (értem) → borosztyán (bizonytalan) → szürke.
+  const knownDeg = total > 0 ? (knownCount / total) * 360 : 0;
+  const unsureDeg = total > 0 ? (unsureCount / total) * 360 : 0;
+  const knownEnd = knownDeg;
+  const unsureEnd = knownDeg + unsureDeg;
+  const gradient = `conic-gradient(var(--c-accent) 0deg ${knownEnd}deg, var(--c-warning) ${knownEnd}deg ${unsureEnd}deg, var(--c-border) ${unsureEnd}deg 360deg)`;
+  const label =
+    unsureCount > 0
+      ? `Haladás: ${pct}% — ${knownCount} értem, ${unsureCount} bizonytalan`
+      : `Haladás: ${pct}%`;
   return (
     <span
       className={`progress-ring ${pct >= 100 ? "is-complete" : ""}`}
-      style={{ ["--deg" as string]: `${deg}deg` }}
-      aria-label={`Haladás: ${pct}%`}
-      title={`Haladás: ${pct}%`}
+      style={{ ["--ring-bg" as string]: gradient }}
+      aria-label={label}
+      title={label}
     >
       <span className="progress-ring__label">{pct}%</span>
     </span>
@@ -47,16 +57,13 @@ export function LearnList() {
         {topics.map((t) => {
           const ready = t.status === "ready";
           const total = trackableCount(t);
-          const ratio =
-            ready && total > 0
-              ? progressRatio(topicSummary(t.id, total))
-              : 0;
+          const summary = ready && total > 0 ? topicSummary(t.id, total) : null;
           const inner = (
             <Card className={`topic-row ${ready ? "" : "topic-row--planned"}`}>
               <span className="topic-row__num">{t.number}</span>
               <span className="topic-row__title">{stripMarkup(t.title)}</span>
               {ready ? (
-                total > 0 && <ProgressRing ratio={ratio} />
+                summary && <ProgressRing summary={summary} />
               ) : (
                 <Badge tone="planned">Kidolgozás alatt</Badge>
               )}
